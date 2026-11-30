@@ -1,6 +1,6 @@
 # IntonixUB roadmap
 
-- [ ] Include persistent proxy cookies in JSON .intonixsave exports and imports
+- [x] Include persistent proxy cookies in JSON .intonixsave exports and imports
 
 - [x] Enable Cloud backend (accounts, roles, tiers, app settings)
 - [x] Enable email/password sign-in (auto-confirm, since accounts use usernames)
@@ -17,3 +17,5 @@
 - [x] Chrome-style tab search, recently closed tabs, and omnibox bookmarklet execution
 - [x] Automatic engine failover: ordered engine list, live health probes, hands-free switching
 - [x] Custom new-tab shortcuts that can be added and removed on this device
+- [x] Add Christmas-only Frosted Pine theme and scoped redesign
+- [x] Add automatic Christmas snowfall across all pages

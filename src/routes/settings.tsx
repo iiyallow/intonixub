@@ -3,6 +3,7 @@ import { Database, Keyboard, Lock, Palette, VenetianMask, Zap } from "lucide-rea
 import { useAuth } from "@/lib/auth";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { isChristmasAvailable } from "@/lib/christmas";
 import {
   CLOAK_PRESETS,
   DEFAULT_SETTINGS,
@@ -166,6 +167,20 @@ function SettingsPage() {
 
       {/* Appearance */}
       <Card icon={<Palette className="size-4 text-primary" />} title="Appearance & themes">
+        {isChristmasAvailable() && (
+          <Button
+            variant="outline"
+            aria-pressed={settings.theme === "christmas"}
+            onClick={() => setSettings({ theme: "christmas" })}
+            className="holiday-picker mb-4 flex h-auto w-full flex-wrap justify-between gap-3 overflow-hidden rounded-lg px-4 py-4 text-left"
+          >
+            <span className="flex items-center gap-3">
+              <span className="holiday-swatch block size-12 shrink-0 rounded-md" aria-hidden="true" />
+              <span className="flex flex-col items-start gap-1"><span className="font-display font-bold">Christmas · Frosted Pine</span><span className="text-xs text-muted-foreground">Limited edition · 2026</span></span>
+            </span>
+            <span className="text-xs font-semibold text-primary">{settings.theme === "christmas" ? "Selected" : "Select theme"}</span>
+          </Button>
+        )}
         <div className="grid gap-3 sm:grid-cols-3">
           {THEMES.map((theme) => (
             <button

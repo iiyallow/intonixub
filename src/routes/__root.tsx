@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { initUV } from "@/lib/uv";
 import { InteractiveBackdrop } from "@/components/InteractiveBackdrop";
+import { ChristmasSnow } from "@/components/ChristmasSnow";
 
 function NotFoundComponent() {
   return (
@@ -133,6 +134,7 @@ function RootComponent() {
         <div className="relative flex min-h-screen flex-col app-shell">
           <InteractiveBackdrop />
           <SiteHeader />
+          <ChristmasSnow />
           <main className="flex-1">
             {/* Required: nested routes render here. */}
             <Outlet />

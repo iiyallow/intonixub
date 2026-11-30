@@ -489,3 +489,80 @@
   0% { transform: translateX(-100%); }
   100% { transform: translateX(300%); }
 }
+
+/* Seasonal tokens and redesign are isolated from every permanent theme. */
+:root {
+  --holiday-pine: oklch(0.24 0.04 165);
+  --holiday-red: oklch(0.59 0.18 17);
+  --holiday-gold: oklch(0.82 0.11 85);
+  --holiday-snow: oklch(0.97 0.012 160);
+  --holiday-swatch: linear-gradient(120deg, var(--holiday-pine) 0% 45%, var(--holiday-red) 45% 72%, var(--holiday-gold) 72% 100%);
+  --holiday-shadow: 0 16px 40px -24px oklch(0.08 0.025 165 / 65%);
+}
+.holiday-swatch { background: var(--holiday-swatch); }
+.holiday-picker { white-space: normal; }
+[data-theme="christmas"] {
+  --radius: 0.5rem;
+  --background: oklch(0.16 0.026 165);
+  --foreground: var(--holiday-snow);
+  --surface: var(--holiday-pine);
+  --glass: oklch(0.26 0.035 165 / 76%);
+  --card: oklch(0.215 0.034 165);
+  --card-foreground: var(--holiday-snow);
+  --popover: oklch(0.24 0.036 165);
+  --popover-foreground: var(--holiday-snow);
+  --primary: var(--holiday-gold);
+  --primary-foreground: oklch(0.18 0.03 165);
+  --secondary: oklch(0.3 0.039 165);
+  --secondary-foreground: var(--holiday-snow);
+  --muted: oklch(0.28 0.032 165);
+  --muted-foreground: oklch(0.78 0.023 160);
+  --accent: var(--holiday-red);
+  --accent-foreground: var(--holiday-snow);
+  --destructive: oklch(0.72 0.15 17);
+  --border: oklch(0.8 0.025 160 / 20%);
+  --input: oklch(0.8 0.025 160 / 30%);
+  --ring: oklch(0.85 0.06 190);
+  --neon-pink: var(--holiday-red);
+  --neon-cyan: var(--ring);
+  --neon-blue: var(--holiday-pine);
+}
+[data-theme="christmas"] body { background-image: none; }
+[data-theme="christmas"] .app-shell { background-image: none; animation: none; }
+[data-theme="christmas"] .holiday-ribbon {
+  color: var(--holiday-gold);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--holiday-pine) 85%, transparent);
+}
+[data-theme="christmas"] h1,
+[data-theme="christmas"] h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+[data-theme="christmas"] .glass {
+  border-color: var(--border);
+  border-top-color: color-mix(in oklab, var(--holiday-snow) 38%, transparent);
+  box-shadow: var(--holiday-shadow);
+  backdrop-filter: blur(20px);
+}
+[data-theme="christmas"] main section { border-radius: 8px; }
+[data-theme="christmas"] main section.glass {
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding-inline: 0;
+}
+[data-theme="christmas"] main section.bg-card {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+[data-theme="christmas"] main section.bg-card > [aria-hidden] { display: none; }
+[data-theme="christmas"] .text-glow { text-shadow: none; }
+[data-theme="christmas"] .glow {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--holiday-gold) 40%, transparent), var(--holiday-shadow);
+}
+[data-theme="christmas"] .input { border-radius: 6px; background: var(--card); }
+[data-theme="christmas"] header { border-top: 3px solid var(--holiday-red); }
+[data-theme="christmas"] main .rounded-xl,
+[data-theme="christmas"] main .rounded-2xl { border-radius: 8px; }

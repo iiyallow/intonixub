@@ -8,8 +8,10 @@ import {
   type ReactNode,
 } from "react";
 import { exportCookies, importCookies, parseCookies, SAVE_FILENAME } from "./proxy-cookies";
+import { isChristmasAvailable } from "./christmas";
 
 export type ThemeId =
+  | "christmas"
   | "intonix"
   | "oled"
   | "cyberpunk"
@@ -159,7 +161,8 @@ export function IntonixProvider({ children }: { children: ReactNode }) {
   const [recent, setRecent] = useState<string[]>([]);
 
   useEffect(() => {
-    setSettingsState(read<Settings>(KEYS.settings, DEFAULT_SETTINGS));
+    const saved = read<Settings>(KEYS.settings, DEFAULT_SETTINGS);
+    setSettingsState(saved.theme === "christmas" && !isChristmasAvailable() ? { ...saved, theme: DEFAULT_SETTINGS.theme } : saved);
     setFavorites(readList(KEYS.favorites));
     setRecent(readList(KEYS.recent));
     setHydrated(true);
@@ -172,6 +175,16 @@ export function IntonixProvider({ children }: { children: ReactNode }) {
       return next;
     });
   }, []);
+
+  useEffect(() => {
+    if (settings.theme !== "christmas") return;
+    const check = () => {
+      if (!isChristmasAvailable()) setSettings({ theme: DEFAULT_SETTINGS.theme });
+    };
+    check();
+    const timer = window.setInterval(check, 60_000);
+    return () => window.clearInterval(timer);
+  }, [settings.theme, setSettings]);
 
   const resetSettings = useCallback(() => {
     setSettingsState(DEFAULT_SETTINGS);

@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Portable saves read and merge Ultraviolet's native cookie database with revived Date fields; this keeps both proxy transports compatible without exporting the app's own authentication session.
+- Keep seasonal availability in the browser-safe Christmas helper, seasonal visuals scoped to the theme selector, and snowfall in the shared shell; permanent themes and proxy content remain unaffected.

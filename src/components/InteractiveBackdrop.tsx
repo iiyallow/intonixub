@@ -8,7 +8,7 @@ export function InteractiveBackdrop() {
   const { settings } = useIntonix();
 
   useEffect(() => {
-    if (settings.background !== "particles") return;
+    if (settings.background !== "particles" || settings.theme === "christmas") return;
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
@@ -119,8 +119,8 @@ export function InteractiveBackdrop() {
       window.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [settings.background]);
+  }, [settings.background, settings.theme]);
 
-  if (settings.background !== "particles") return null;
+  if (settings.background !== "particles" || settings.theme === "christmas") return null;
   return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-0" aria-hidden />;
 }
