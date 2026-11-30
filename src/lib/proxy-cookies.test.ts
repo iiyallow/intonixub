@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { parseCookies, SAVE_FILENAME, unexpiredCookies } from "./proxy-cookies";
 
 const cookie = { id: ".example.com@/@session", domain: ".example.com", path: "/", name: "session", value: "test-only", set: "2026-11-06T00:00:00.000Z", httpOnly: true, secure: true };
