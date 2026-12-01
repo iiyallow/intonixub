@@ -25,6 +25,7 @@ export type ThemeId =
   | "gruvbox"
   | "solarized"
   | "synthwave"
+  | "neoncity"
   | "forest"
   | "rosewater"
   | "mono"

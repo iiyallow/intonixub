@@ -45,6 +45,7 @@ const THEMES: { id: ThemeId; label: string; swatch: string }[] = [
   { id: "gruvbox", label: "Gruvbox", swatch: "linear-gradient(135deg,#282828,#d79921)" },
   { id: "solarized", label: "Solarized", swatch: "linear-gradient(135deg,#073642,#2aa198)" },
   { id: "synthwave", label: "Synthwave", swatch: "linear-gradient(135deg,#24113c,#ff4fa3)" },
+  { id: "neoncity", label: "Neon City", swatch: "linear-gradient(135deg,#0c0620,#7c3aed 50%,#f472b6)" },
   { id: "forest", label: "Forest", swatch: "linear-gradient(135deg,#102a24,#34d399)" },
   { id: "rosewater", label: "Rosewater", swatch: "linear-gradient(135deg,#351a2a,#fb7185)" },
   { id: "mono", label: "Monochrome", swatch: "linear-gradient(135deg,#101010,#e5e5e5)" },

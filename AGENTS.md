@@ -12,3 +12,4 @@
 - Portable saves read and merge Ultraviolet's native cookie database with revived Date fields; this keeps both proxy transports compatible without exporting the app's own authentication session.
 - Keep seasonal availability in the browser-safe Christmas helper, seasonal visuals scoped to the theme selector, and snowfall in the shared shell; permanent themes and proxy content remain unaffected.
 - Maintain tab cloaking with a shared head observer that reapplies after router metadata changes and restores the current page title when disabled.
+- Neon City theme draws its scrolling skyline with fixed body pseudo-elements scoped to its theme selector; each layer animates by exactly its tile width to loop seamlessly.
