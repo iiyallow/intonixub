@@ -501,7 +501,8 @@
 }
 .holiday-swatch { background: var(--holiday-swatch); }
 .holiday-picker { white-space: normal; }
-[data-theme="christmas"] {
+.holiday-picker[aria-pressed="true"] { background: var(--secondary); border-color: var(--primary); color: var(--foreground); }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) {
   --radius: 0.5rem;
   --background: oklch(0.16 0.026 165);
   --foreground: var(--holiday-snow);
@@ -527,23 +528,23 @@
   --neon-cyan: var(--ring);
   --neon-blue: var(--holiday-pine);
 }
-[data-theme="christmas"] body { background-image: none; }
-[data-theme="christmas"] .app-shell { background-image: none; animation: none; }
-[data-theme="christmas"] .holiday-ribbon {
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) body { background-image: none; }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) .app-shell { background-image: none; animation: none; }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) .holiday-ribbon {
   color: var(--holiday-gold);
   border-bottom: 1px solid var(--border);
   background: color-mix(in oklab, var(--holiday-pine) 85%, transparent);
 }
-[data-theme="christmas"] h1,
-[data-theme="christmas"] h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
-[data-theme="christmas"] .glass {
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) h1,
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) .glass {
   border-color: var(--border);
   border-top-color: color-mix(in oklab, var(--holiday-snow) 38%, transparent);
   box-shadow: var(--holiday-shadow);
   backdrop-filter: blur(20px);
 }
-[data-theme="christmas"] main section { border-radius: 8px; }
-[data-theme="christmas"] main section.glass {
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) main section { border-radius: 8px; }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) main section.glass {
   border: 0;
   border-top: 1px solid var(--border);
   background: transparent;
@@ -551,18 +552,75 @@
   backdrop-filter: none;
   padding-inline: 0;
 }
-[data-theme="christmas"] main section.bg-card {
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) main section.bg-card {
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 0;
 }
-[data-theme="christmas"] main section.bg-card > [aria-hidden] { display: none; }
-[data-theme="christmas"] .text-glow { text-shadow: none; }
-[data-theme="christmas"] .glow {
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) main section.bg-card > [aria-hidden] { display: none; }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) .text-glow { text-shadow: none; }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) .glow {
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--holiday-gold) 40%, transparent), var(--holiday-shadow);
 }
-[data-theme="christmas"] .input { border-radius: 6px; background: var(--card); }
-[data-theme="christmas"] header { border-top: 3px solid var(--holiday-red); }
-[data-theme="christmas"] main .rounded-xl,
-[data-theme="christmas"] main .rounded-2xl { border-radius: 8px; }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) .input { border-radius: 6px; background: var(--card); }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) header { border-top: 3px solid var(--holiday-red); }
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) main .rounded-xl,
+:is([data-theme="christmas"], [data-theme="christmas-snow"], [data-theme="christmas-velvet"]) main .rounded-2xl { border-radius: 8px; }
+
+/* Additional seasonal palettes share the Christmas-only layout. */
+[data-theme="christmas-snow"] {
+  --background: oklch(0.95 0.013 220);
+  --foreground: oklch(0.25 0.04 225);
+  --surface: oklch(0.9 0.035 220);
+  --glass: oklch(1 0 0 / 80%);
+  --card: oklch(0.985 0.006 220);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.43 0.09 225);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.89 0.028 220);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.44 0.035 225);
+  --accent: oklch(0.53 0.17 20);
+  --accent-foreground: var(--primary-foreground);
+  --border: oklch(0.63 0.04 220 / 35%);
+  --input: var(--border);
+  --ring: var(--primary);
+  --holiday-pine: var(--secondary);
+  --holiday-gold: var(--primary);
+  --holiday-red: var(--accent);
+  --holiday-snow: oklch(0.62 0.05 220);
+  --holiday-shadow: 0 16px 40px -24px oklch(0.4 0.04 220 / 30%);
+}
+[data-theme="christmas-velvet"] {
+  --background: oklch(0.17 0.043 15);
+  --foreground: oklch(0.96 0.016 85);
+  --surface: oklch(0.25 0.065 15);
+  --glass: oklch(0.28 0.065 15 / 80%);
+  --card: oklch(0.225 0.055 15);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.84 0.1 85);
+  --primary-foreground: var(--background);
+  --secondary: oklch(0.31 0.075 15);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.77 0.04 35);
+  --accent: oklch(0.75 0.1 155);
+  --accent-foreground: var(--background);
+  --border: oklch(0.84 0.1 85 / 22%);
+  --input: oklch(0.84 0.1 85 / 32%);
+  --ring: var(--primary);
+  --holiday-pine: var(--surface);
+  --holiday-red: oklch(0.62 0.2 20);
+  --holiday-gold: var(--primary);
+  --holiday-snow: var(--foreground);
+  --holiday-shadow: 0 16px 40px -24px oklch(0.1 0.04 15 / 70%);
+}
+.holiday-swatch-pine { background: linear-gradient(120deg, oklch(0.24 0.04 165) 0% 45%, oklch(0.59 0.18 17) 45% 72%, oklch(0.82 0.11 85) 72%); }
+.holiday-swatch-snow { background: linear-gradient(120deg, oklch(0.95 0.013 220) 0% 45%, oklch(0.43 0.09 225) 45% 72%, oklch(0.53 0.17 20) 72%); }
+.holiday-swatch-velvet { background: linear-gradient(120deg, oklch(0.25 0.065 15) 0% 45%, oklch(0.84 0.1 85) 45% 72%, oklch(0.75 0.1 155) 72%); }

@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import { Snowflake } from "lucide-react";
 import { useIntonix } from "@/lib/intonix-store";
+import { CHRISTMAS_THEMES, isChristmasTheme } from "@/lib/christmas";
 
 export function ChristmasSnow() {
   const { settings } = useIntonix();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const active = settings.theme === "christmas";
+  const active = isChristmasTheme(settings.theme);
 
   useEffect(() => {
     if (!active) return;
@@ -19,7 +20,6 @@ export function ChristmasSnow() {
     let last = 0;
     let time = 0;
     let flakes: { x: number; y: number; radius: number; speed: number; phase: number }[] = [];
-    const color = getComputedStyle(document.documentElement).getPropertyValue("--holiday-snow").trim();
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
@@ -37,7 +37,7 @@ export function ChristmasSnow() {
       last = timestamp;
       time += delta;
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = color;
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--holiday-snow").trim();
       for (const flake of flakes) {
         if (!motion.matches) {
           flake.y += flake.speed * delta;
@@ -68,13 +68,13 @@ export function ChristmasSnow() {
       document.removeEventListener("visibilitychange", restart);
       motion.removeEventListener("change", restart);
     };
-  }, [active]);
+  }, [active, settings.theme]);
 
   if (!active) return null;
   return <>
     <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-0 h-full w-full" aria-hidden="true" data-christmas-snow />
     <div className="holiday-ribbon relative z-10 flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase">
-      <Snowflake className="size-3.5" /> Christmas Edition <span className="text-muted-foreground">· Frosted Pine</span>
+      <Snowflake className="size-3.5" /> Christmas Edition <span className="text-muted-foreground">· {CHRISTMAS_THEMES.find((theme) => theme.id === settings.theme)?.label}</span>
     </div>
   </>;
 }

@@ -1,5 +1,8 @@
 # IntonixUB roadmap
 
+- [x] Add two additional seasonal Christmas themes with automatic snow
+- [x] Keep cloaking active across pages and correct the LaunchPad preset
+
 - [x] Include persistent proxy cookies in JSON .intonixsave exports and imports
 
 - [x] Enable Cloud backend (accounts, roles, tiers, app settings)

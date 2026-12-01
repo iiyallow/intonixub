@@ -8,10 +8,13 @@ import {
   type ReactNode,
 } from "react";
 import { exportCookies, importCookies, parseCookies, SAVE_FILENAME } from "./proxy-cookies";
-import { isChristmasAvailable } from "./christmas";
+import { isChristmasAvailable, isChristmasTheme } from "./christmas";
+import { installTabCloak } from "./tab-cloak";
 
 export type ThemeId =
   | "christmas"
+  | "christmas-snow"
+  | "christmas-velvet"
   | "intonix"
   | "oled"
   | "cyberpunk"
@@ -40,8 +43,8 @@ export const CLOAK_PRESETS: CloakPreset[] = [
   { id: "none", title: "IntonixUB", favicon: "/favicon.ico" },
   { id: "drive", title: "My Drive - Google Drive", favicon: "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png" },
   { id: "classroom", title: "Classes", favicon: "https://ssl.gstatic.com/classroom/favicon.png" },
-  { id: "launchpad", title: "ClassLink LaunchPad", favicon: "https://launchpad.classlink.com/favicon.ico" },
-  { id: "launchpad-login", title: "Login - ClassLink", favicon: "https://launchpad.classlink.com/favicon.ico" },
+  { id: "launchpad", title: "LaunchPad", favicon: "https://myapps.classlink.com/favicon.ico" },
+  { id: "launchpad-login", title: "Login - ClassLink", favicon: "https://myapps.classlink.com/favicon.ico" },
   { id: "canvas", title: "Dashboard", favicon: "https://canvas.instructure.com/favicon.ico" },
   { id: "powerschool", title: "PowerSchool SIS", favicon: "https://www.powerschool.com/favicon.ico" },
   { id: "docs", title: "Untitled document - Google Docs", favicon: "https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico" },
@@ -162,7 +165,9 @@ export function IntonixProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = read<Settings>(KEYS.settings, DEFAULT_SETTINGS);
-    setSettingsState(saved.theme === "christmas" && !isChristmasAvailable() ? { ...saved, theme: DEFAULT_SETTINGS.theme } : saved);
+    if (saved.cloakTitle === "ClassLink LaunchPad") saved.cloakTitle = "LaunchPad";
+    if (saved.cloakFavicon === "https://launchpad.classlink.com/favicon.ico") saved.cloakFavicon = "https://myapps.classlink.com/favicon.ico";
+    setSettingsState(isChristmasTheme(saved.theme) && !isChristmasAvailable() ? { ...saved, theme: DEFAULT_SETTINGS.theme } : saved);
     setFavorites(readList(KEYS.favorites));
     setRecent(readList(KEYS.recent));
     setHydrated(true);
@@ -171,13 +176,14 @@ export function IntonixProvider({ children }: { children: ReactNode }) {
   const setSettings = useCallback((patch: Partial<Settings>) => {
     setSettingsState((prev) => {
       const next = { ...prev, ...patch };
+      if (isChristmasTheme(next.theme) && !isChristmasAvailable()) next.theme = DEFAULT_SETTINGS.theme;
       write(KEYS.settings, next);
       return next;
     });
   }, []);
 
   useEffect(() => {
-    if (settings.theme !== "christmas") return;
+    if (!isChristmasTheme(settings.theme)) return;
     const check = () => {
       if (!isChristmasAvailable()) setSettings({ theme: DEFAULT_SETTINGS.theme });
     };
@@ -242,6 +248,7 @@ export function IntonixProvider({ children }: { children: ReactNode }) {
       if (parsed.cookies !== undefined) await importCookies(parseCookies(parsed.cookies));
       if (parsed.settings) {
         const next = { ...DEFAULT_SETTINGS, ...parsed.settings };
+        if (isChristmasTheme(next.theme) && !isChristmasAvailable()) next.theme = DEFAULT_SETTINGS.theme;
         setSettingsState(next);
         write(KEYS.settings, next);
       }
@@ -281,16 +288,7 @@ export function IntonixProvider({ children }: { children: ReactNode }) {
   /* Tab cloaking */
   useEffect(() => {
     if (!hydrated) return;
-    if (settings.cloakTitle) document.title = settings.cloakTitle;
-    if (settings.cloakFavicon) {
-      let link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
-      if (!link) {
-        link = document.createElement("link");
-        link.rel = "icon";
-        document.head.appendChild(link);
-      }
-      link.href = settings.cloakFavicon;
-    }
+    return installTabCloak(document, settings.cloakTitle, settings.cloakFavicon);
   }, [hydrated, settings.cloakTitle, settings.cloakFavicon]);
 
   /* Panic key */

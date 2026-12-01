@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useIntonix } from "@/lib/intonix-store";
+import { isChristmasTheme } from "@/lib/christmas";
 
 type Dot = { x: number; y: number; vx: number; vy: number; size: number; color: string };
 
@@ -8,7 +9,7 @@ export function InteractiveBackdrop() {
   const { settings } = useIntonix();
 
   useEffect(() => {
-    if (settings.background !== "particles" || settings.theme === "christmas") return;
+    if (settings.background !== "particles" || isChristmasTheme(settings.theme)) return;
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
@@ -121,6 +122,6 @@ export function InteractiveBackdrop() {
     };
   }, [settings.background, settings.theme]);
 
-  if (settings.background !== "particles" || settings.theme === "christmas") return null;
+  if (settings.background !== "particles" || isChristmasTheme(settings.theme)) return null;
   return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-0" aria-hidden />;
 }
