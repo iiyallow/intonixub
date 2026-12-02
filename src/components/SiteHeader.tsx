@@ -21,7 +21,7 @@ export function SiteHeader() {
       <div className={side ? "mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:h-full md:flex-col md:items-stretch md:py-5" : "mx-auto flex max-w-7xl items-center gap-3 px-4 py-3"}>
         <Link to="/" className="spring-press flex shrink-0 items-center gap-2 font-display text-lg font-extrabold tracking-tight">
           <span aria-hidden="true" className="logo-mark size-7 bg-primary" style={{ maskImage: `url(${logo.url})`, WebkitMaskImage: `url(${logo.url})` }} />
-          Intonix<span className="text-primary text-glow">UB</span>
+          <span>Intonix<span className="text-primary text-glow">UB</span></span>
         </Link>
 
         <nav className={side ? "hidden md:mt-6 md:flex md:flex-col md:gap-1" : "ml-auto hidden items-center gap-1 md:flex"}>

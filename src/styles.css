@@ -707,3 +707,40 @@
   .page-enter, .page-enter .glass { animation: none; }
   .spring-press, .spring-press:hover, .spring-press:active { transform: none; }
 }
+
+/* ---------- Synthwave scenery: sun, perspective grid, VHS ---------- */
+[data-theme="synthwave"] body {
+  background: linear-gradient(180deg, #12031f 0%, #2a0845 45%, #6b1a6b 62%, #12031f 62%);
+  background-attachment: fixed;
+}
+[data-theme="synthwave"] .app-shell { background: transparent !important; animation: none !important; }
+[data-theme="synthwave"] body::before {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  left: 50%; top: 22vh; width: min(52vh, 70vw); aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd36e 0%, #ff8a5c 45%, #ff3d9a 100%);
+  mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 18px) bottom/100% 45% no-repeat, linear-gradient(#000,#000) top/100% 55% no-repeat;
+  filter: drop-shadow(0 0 40px #ff3d9a);
+}
+[data-theme="synthwave"] body::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  left: -50%; right: -50%; top: 62vh; height: 80vh;
+  background-image: linear-gradient(#ff3d9a 2px, transparent 2px), linear-gradient(90deg, #22d3ee 2px, transparent 2px);
+  background-size: 60px 60px;
+  transform: perspective(300px) rotateX(60deg); transform-origin: top center;
+  animation: synth-grid 1.2s linear infinite;
+  mask: linear-gradient(180deg, transparent, #000 30%);
+}
+@keyframes synth-grid { to { background-position: 0 60px, 0 0; } }
+[data-theme="synthwave"] .app-shell::after {
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 3px);
+  animation: vhs-flicker 4s steps(2) infinite;
+}
+@keyframes vhs-flicker { 50% { opacity: 0.75; } }
+[data-fx="off"][data-theme="synthwave"] body::before,
+[data-fx="off"][data-theme="synthwave"] body::after,
+[data-fx="off"][data-theme="synthwave"] .app-shell::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="synthwave"] body::after, [data-theme="synthwave"] .app-shell::after { animation: none; }
+}

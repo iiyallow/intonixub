@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="font-display text-lg font-extrabold">
-            Intonix<span className="text-primary text-glow">UB</span>
+            <span>Intonix<span className="text-primary text-glow">UB</span></span>
           </p>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">
             A clean, fast, distraction-free web console. No installs, no clutter.
