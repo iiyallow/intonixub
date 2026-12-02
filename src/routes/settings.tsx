@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Database, Keyboard, Lock, Palette, VenetianMask, Zap } from "lucide-react";
+import { Database, Keyboard, LayoutPanelLeft, Lock, Palette, VenetianMask, Zap } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -132,7 +132,7 @@ function SettingsPage() {
               onClick={() =>
                 setSettings({
                   cloakTitle: preset.id === "none" ? "" : preset.title,
-                  cloakFavicon: preset.id === "none" ? "/favicon.ico" : preset.favicon,
+                  cloakFavicon: preset.id === "none" ? "/favicon.svg" : preset.favicon,
                 })
               }
               className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors ${
@@ -164,6 +164,33 @@ function SettingsPage() {
             />
           </Field>
         </div>
+      </Card>
+
+      {/* Navigation & motion */}
+      <Card icon={<LayoutPanelLeft className="size-4 text-primary" />} title="Navigation & motion">
+        <Field label="Navigation style">
+          <div className="grid grid-cols-2 gap-2">
+            {(["top", "sidebar"] as const).map((mode) => (
+              <Button
+                key={mode}
+                variant={settings.navMode === mode ? "default" : "outline"}
+                onClick={() => setSettings({ navMode: mode })}
+                className="spring-press"
+              >
+                {mode === "top" ? "Top bar" : "Sidebar"}
+              </Button>
+            ))}
+          </div>
+        </Field>
+        <label className="mt-4 flex items-center justify-between gap-3 text-sm">
+          <span>Theme animations (skyline, snow). Turn off to use your background choice instead.</span>
+          <input
+            type="checkbox"
+            className="size-5 shrink-0 accent-primary"
+            checked={settings.themeFx}
+            onChange={(e) => setSettings({ themeFx: e.target.checked })}
+          />
+        </label>
       </Card>
 
       {/* Appearance */}

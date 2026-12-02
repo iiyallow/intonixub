@@ -13,3 +13,5 @@
 - Keep seasonal availability in the browser-safe Christmas helper, seasonal visuals scoped to the theme selector, and snowfall in the shared shell; permanent themes and proxy content remain unaffected.
 - Maintain tab cloaking with a shared head observer that reapplies after router metadata changes and restores the current page title when disabled.
 - Neon City theme draws its scrolling skyline with fixed body pseudo-elements scoped to its theme selector; each layer animates by exactly its tile width to loop seamlessly.
+- Navigation mode and theme-animation toggle are settings mirrored to `data-nav`/`data-fx` on <html>; layout and scenery react in CSS so pages need no changes.
+- Page transitions key a wrapper on the pathname in __root and use spring keyframes in styles.css, disabled under reduced motion.

@@ -41,7 +41,7 @@ export type CloakPreset = {
 };
 
 export const CLOAK_PRESETS: CloakPreset[] = [
-  { id: "none", title: "IntonixUB", favicon: "/favicon.ico" },
+  { id: "none", title: "IntonixUB", favicon: "/favicon.svg" },
   { id: "drive", title: "My Drive - Google Drive", favicon: "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png" },
   { id: "classroom", title: "Classes", favicon: "https://ssl.gstatic.com/classroom/favicon.png" },
   { id: "launchpad", title: "LaunchPad", favicon: "https://myapps.classlink.com/favicon.ico" },
@@ -70,6 +70,8 @@ export type Settings = {
   panicKey: string;
   panicUrl: string;
   transport: "wisp" | "uv";
+  navMode: "top" | "sidebar";
+  themeFx: boolean;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -82,6 +84,8 @@ export const DEFAULT_SETTINGS: Settings = {
   panicKey: "Escape",
   panicUrl: "https://classroom.google.com/",
   transport: "wisp",
+  navMode: "top",
+  themeFx: true,
 };
 
 const KEYS = {
@@ -277,6 +281,8 @@ export function IntonixProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.dataset["theme"] = settings.theme;
     root.dataset["bg"] = settings.background;
+    root.dataset["fx"] = settings.themeFx ? "on" : "off";
+    root.dataset["nav"] = settings.navMode;
     if (settings.accent) root.style.setProperty("--accent-user", hexToOklch(settings.accent));
     else root.style.removeProperty("--accent-user");
     if (settings.background === "image" && settings.backgroundImage) {
@@ -284,7 +290,7 @@ export function IntonixProvider({ children }: { children: ReactNode }) {
     } else {
       root.style.removeProperty("--custom-bg-image");
     }
-  }, [hydrated, settings.theme, settings.accent, settings.background, settings.backgroundImage]);
+  }, [hydrated, settings.theme, settings.accent, settings.background, settings.backgroundImage, settings.themeFx, settings.navMode]);
 
   /* Tab cloaking */
   useEffect(() => {

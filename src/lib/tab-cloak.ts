@@ -28,7 +28,7 @@ export function installTabCloak(doc: Document, title: string, favicon: string) {
     observer.disconnect();
     if (title && doc.title === title) doc.title = pageTitle;
     if (favicon) {
-      for (const icon of doc.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')) icon.href = "/favicon.ico";
+      for (const icon of doc.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')) icon.href = "/favicon.svg";
     }
   };
 }

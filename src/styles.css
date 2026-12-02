@@ -677,3 +677,33 @@
 .holiday-swatch-pine { background: linear-gradient(120deg, oklch(0.24 0.04 165) 0% 45%, oklch(0.59 0.18 17) 45% 72%, oklch(0.82 0.11 85) 72%); }
 .holiday-swatch-snow { background: linear-gradient(120deg, oklch(0.95 0.013 220) 0% 45%, oklch(0.43 0.09 225) 45% 72%, oklch(0.53 0.17 20) 72%); }
 .holiday-swatch-velvet { background: linear-gradient(120deg, oklch(0.25 0.065 15) 0% 45%, oklch(0.84 0.1 85) 45% 72%, oklch(0.75 0.1 155) 72%); }
+
+/* Lively motion: springy page entrances and presses */
+.logo-mark { display: inline-block; mask-size: contain; mask-repeat: no-repeat; mask-position: center; }
+@keyframes page-spring-in {
+  0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+  60% { opacity: 1; transform: translateY(-4px) scale(1.005); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes card-pop-in {
+  0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+  70% { transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-spring-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.page-enter .glass { animation: card-pop-in 560ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.page-enter .glass:nth-child(2) { animation-delay: 50ms; }
+.page-enter .glass:nth-child(3) { animation-delay: 100ms; }
+.page-enter .glass:nth-child(n + 4) { animation-delay: 150ms; }
+.spring-press { transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), color 150ms, background-color 150ms; }
+.spring-press:hover { transform: translateY(-2px) scale(1.04); }
+.spring-press:active { transform: scale(0.93); transition-duration: 90ms; }
+@media (min-width: 768px) {
+  [data-nav="sidebar"] .app-shell { padding-left: 15rem; }
+}
+/* Theme animations off: drop theme-specific scenery so the chosen background shows */
+[data-fx="off"] body::before, [data-fx="off"] body::after { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .page-enter .glass { animation: none; }
+  .spring-press, .spring-press:hover, .spring-press:active { transform: none; }
+}

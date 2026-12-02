@@ -6,7 +6,7 @@ import { CHRISTMAS_THEMES, isChristmasTheme } from "@/lib/christmas";
 export function ChristmasSnow() {
   const { settings } = useIntonix();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const active = isChristmasTheme(settings.theme);
+  const active = isChristmasTheme(settings.theme) && settings.themeFx;
 
   useEffect(() => {
     if (!active) return;
