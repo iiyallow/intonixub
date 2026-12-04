@@ -15,3 +15,4 @@
 - Neon City theme draws its scrolling skyline with fixed body pseudo-elements scoped to its theme selector; each layer animates by exactly its tile width to loop seamlessly.
 - Navigation mode and theme-animation toggle are settings mirrored to `data-nav`/`data-fx` on <html>; layout and scenery react in CSS so pages need no changes.
 - Page transitions key a wrapper on the pathname in __root and use spring keyframes in styles.css, disabled under reduced motion.
+- Discord-specific proxy fixes live in public/uv/uv.config.js, guarded to discord hosts and page contexts; it is the only script UV loads before its handler in every proxied page.
