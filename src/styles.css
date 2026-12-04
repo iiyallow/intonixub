@@ -410,7 +410,7 @@
   position: fixed;
   inset: auto 0 0 0;
   height: 320px;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   background-repeat: repeat-x;
   background-position: 0 100%;
@@ -690,8 +690,8 @@
   70% { transform: translateY(-2px) scale(1.01); }
   100% { opacity: 1; transform: none; }
 }
-.page-enter { animation: page-spring-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.page-enter .glass { animation: card-pop-in 560ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.page-enter { animation: page-spring-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.page-enter .glass { animation: card-pop-in 560ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
 .page-enter .glass:nth-child(2) { animation-delay: 50ms; }
 .page-enter .glass:nth-child(3) { animation-delay: 100ms; }
 .page-enter .glass:nth-child(n + 4) { animation-delay: 150ms; }
