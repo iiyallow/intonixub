@@ -352,9 +352,9 @@ function ProxyPage() {
   const reload = () => {
     if (!active.url) return;
     patch(activeId, { loading: true });
-    try { frames.current.get(activeId)?.contentWindow?.location.reload(); } catch {
-      setTabs((ts) => ts.map((t) => (t.id === activeId ? { ...t, nonce: t.nonce + 1 } : t)));
-    }
+    // Remount the frame for a fresh navigation; a raw reload sends cache
+    // revalidation that leaves proxied stylesheets (e.g. YouTube) empty.
+    setTabs((ts) => ts.map((t) => (t.id === activeId ? { ...t, nonce: t.nonce + 1 } : t)));
   };
 
   const pinned = active.url ? pins.includes(active.url) : false;
