@@ -31,7 +31,7 @@ export function initUV(): Promise<UVConfig | null> {
       const mux = (window as unknown as { BareMux: { BareMuxConnection: new (w: string) => MuxConn } }).BareMux;
       connection = new mux.BareMuxConnection("/baremux/worker.js");
       const config = (window as unknown as { __uv$config: UVConfig }).__uv$config;
-      registration = await navigator.serviceWorker.register("/uv/sw.js", { scope: config.prefix });
+      registration = await navigator.serviceWorker.register("/uv/sw.js", { scope: config.prefix, updateViaCache: "none" });
       // navigator.serviceWorker.ready can hang when the registration scope
       // (/uv/service/) doesn't cover the page URL — wait for activation instead.
       const worker = registration.active ?? registration.waiting ?? registration.installing;
@@ -71,7 +71,7 @@ async function applyTransport() {
   if (!connection) return;
   try {
     if (wispAddr) {
-      await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispAddr }]);
+      await connection.setTransport("/epoxy/index.mjs?v=streaming-2", [{ wisp: wispAddr }]);
       activeTransport = "wisp";
       return;
     }

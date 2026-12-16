@@ -1,3 +1,4 @@
+import { requestStreaming, startKeepalive, websocketProvider } from "./streaming.mjs";
 // <data:text/javascript;base64,CmV4cG9ydCBmdW5jdGlvbiB3c19wcm90b2Nv...>
 function ws_protocol() {
   return ("10000000-1000-4000-8000" + -1e11).replace(
@@ -1487,7 +1488,9 @@ var EpoxyTransport = class {
     let options = new EpoxyClientOptions();
     options.user_agent = navigator.userAgent;
     opts.forEach((x) => this.setopt(options, x));
-    this.client = new EpoxyClient(this.wisp, options);
+    this.socketState = { open: false };
+    this.client = new EpoxyClient(websocketProvider(this.wisp, this.socketState), options);
+    this.stopKeepalive = startKeepalive(this.client, this.wisp, () => this.socketState.open);
     this.ready = true;
   }
   async meta() {
@@ -1509,28 +1512,9 @@ var EpoxyTransport = class {
         }
         headersObj[key] = value;
       }
-      let res = await this.client.fetch(remote.href, {
-        method,
-        body,
-        headers: headersObj,
-        redirect: "manual"
-      });
-      let headersEntries = [];
-      for (let [key, value] of Object.entries(res.rawHeaders)) {
-        if (Array.isArray(value)) {
-          for (let v of value) {
-            headersEntries.push([key, v]);
-          }
-        } else {
-          headersEntries.push([key, value]);
-        }
-      }
-      return {
-        body: res.body,
-        headers: headersEntries,
-        status: res.status,
-        statusText: res.statusText
-      };
+      return await requestStreaming(this.client, remote.href, {
+        method, body, headers: headersObj, redirect: "manual"
+      }, signal);
     } catch (err) {
       console.error(err);
       throw err;

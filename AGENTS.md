@@ -16,3 +16,6 @@
 - Navigation mode and theme-animation toggle are settings mirrored to `data-nav`/`data-fx` on <html>; layout and scenery react in CSS so pages need no changes.
 - Page transitions key a wrapper on the pathname in __root and use spring keyframes in styles.css, disabled under reduced motion.
 - Discord-specific proxy fixes live in public/uv/uv.config.js, guarded to discord hosts and page contexts; never override WebSocket there because UV's handler hooks it next and Discord expects its compressed gateway.
+
+- Keep proxy compatibility in UV config hooks and Epoxy streaming helpers; preserve decoded streaming bodies and let Epoxy own Wisp flow control instead of inventing client CONTINUE packets.
+- Wisp keepalives use a small HEAD through the same Epoxy connection; browser WebSocket cannot send control-frame pings. Cancellation must never reset the shared provider.

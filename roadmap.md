@@ -22,3 +22,5 @@
 - [x] Custom new-tab shortcuts that can be added and removed on this device
 - [x] Add Christmas-only Frosted Pine theme and scoped redesign
 - [x] Add automatic Christmas snowfall across all pages
+
+- [ ] Fix and test Wisp stylesheet recovery, streaming cancellation, and keepalives
